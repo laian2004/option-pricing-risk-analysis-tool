@@ -10,7 +10,12 @@ from src.volatility.implied_vol import implied_volatility
 def get_option_chain(ticker: str):
     """从 yfinance 获取期权链数据"""
     stock = yf.Ticker(ticker)
-    spot = stock.history(period="1d")["Close"].iloc[-1]
+    history = stock.history(period="1d")
+    if history.empty:
+        raise ValueError(f"{ticker} 无法获取历史价格数据")
+    spot = history["Close"].iloc[-1]
+    if spot <= 0:
+        raise ValueError(f"{ticker} 无效的现货价格: {spot}")
     expirations = stock.options
 
     if not expirations:
@@ -24,6 +29,9 @@ def get_option_chain(ticker: str):
             df["expiration"] = exp
             df["option_type"] = opt_type
             chains.append(df)
+
+    if not chains:
+        raise ValueError(f"{ticker} 没有可用的期权数据")
 
     return spot, expirations, pd.concat(chains, ignore_index=True)
 

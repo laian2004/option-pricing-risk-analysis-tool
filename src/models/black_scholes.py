@@ -6,11 +6,15 @@ from scipy.stats import norm
 
 def d1(S: float, K: float, r: float, sigma: float, T: float) -> float:
     """计算 d1 参数"""
+    if T <= 0:
+        return 0.0
     return (np.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * np.sqrt(T))
 
 
 def d2(S: float, K: float, r: float, sigma: float, T: float) -> float:
     """计算 d2 参数"""
+    if T <= 0:
+        return 0.0
     return d1(S, K, r, sigma, T) - sigma * np.sqrt(T)
 
 
