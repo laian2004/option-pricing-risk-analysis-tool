@@ -2,9 +2,15 @@
 __pycache__/
 *.py[cod]
 venv/
+.venv/
+.pytest_cache/
 .env
+.env.*
 
 # IDE
 .idea/
 .vscode/
 .DS_Store
+
+# Streamlit
+.streamlit/secrets.toml

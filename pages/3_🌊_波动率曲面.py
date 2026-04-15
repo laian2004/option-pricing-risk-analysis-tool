@@ -5,8 +5,10 @@ import plotly.graph_objects as go
 import plotly.express as px
 import numpy as np
 from src.volatility.surface import compute_iv_surface, get_volatility_smile, get_term_structure
+from src.ui import inject_theme
 
 st.set_page_config(page_title="波动率曲面", page_icon="🌊", layout="wide")
+inject_theme()
 st.title("🌊 波动率曲面分析")
 
 col1, col2, col3 = st.columns(3)

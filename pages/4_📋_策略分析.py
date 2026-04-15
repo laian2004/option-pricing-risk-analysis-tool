@@ -9,8 +9,10 @@ from src.strategies import (
     butterfly_spread, iron_condor,
 )
 from src.models.black_scholes import call_price, put_price
+from src.ui import inject_theme
 
 st.set_page_config(page_title="策略分析", page_icon="📋", layout="wide")
+inject_theme()
 st.title("📋 期权策略收益分析")
 
 strategy_name = st.selectbox("选择策略", [

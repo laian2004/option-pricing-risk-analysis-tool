@@ -5,8 +5,10 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from src.models.greeks import delta, gamma, theta, vega, rho
+from src.ui import inject_theme
 
 st.set_page_config(page_title="Greeks 分析", page_icon="📊", layout="wide")
+inject_theme()
 st.title("📊 Greeks 敏感度分析")
 
 # 参数

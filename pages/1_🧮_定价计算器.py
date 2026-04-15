@@ -6,8 +6,10 @@ import plotly.graph_objects as go
 from src.models.black_scholes import call_price, put_price, put_call_parity_check
 from src.models.greeks import all_greeks
 from src.models.monte_carlo import mc_european_option, simulate_gbm_paths
+from src.ui import inject_theme
 
 st.set_page_config(page_title="定价计算器", page_icon="🧮", layout="wide")
+inject_theme()
 st.title("🧮 期权定价计算器")
 
 # 参数面板
